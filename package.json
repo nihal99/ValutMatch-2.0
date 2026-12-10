@@ -12,7 +12,7 @@
     "vercel-build": "npm run build:client",
     "build:client": "vite build --config client/vite.config.ts",
     "build:server": "tsc -p server/tsconfig.json",
-    "typecheck": "tsc --noEmit -p shared/tsconfig.json && tsc --noEmit -p server/tsconfig.json && tsc --noEmit -p client/tsconfig.json",
+    "typecheck": "tsc --noEmit -p shared/tsconfig.json && tsc --noEmit -p server/tsconfig.json && tsc --noEmit -p api/tsconfig.json && tsc --noEmit -p client/tsconfig.json",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "db:push": "drizzle-kit push",
