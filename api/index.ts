@@ -1,30 +1,20 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { createApp } from '../server/src/app';
+import { app } from '../server/src/app';
 import { initDatabase } from '../server/src/db';
-
-const app = createApp();
-let readyPromise: Promise<unknown> | null = null;
-
-function ensureInitialized(): Promise<unknown> {
-  if (!readyPromise) {
-    readyPromise = initDatabase().catch((err) => {
-      readyPromise = null;
-      throw err;
-    });
-  }
-  return readyPromise;
-}
+import { ensureSeeded } from '../server/src/db/repository';
 
 /**
  * Vercel Serverless Function entrypoint handling all `/api/*` requests.
- * Lazily initializes PostgreSQL/Memory storage once per warm serverless instance
- * and resolves only after the Express response finishes.
+ * Ensures DB initialization and single-flight seeding finish before Express
+ * handles the route, and resolves cleanly once the HTTP response finishes.
  */
 export default async function handler(
   req: IncomingMessage,
   res: ServerResponse,
 ): Promise<void> {
-  await ensureInitialized();
+  await initDatabase();
+  await ensureSeeded();
+
   await new Promise<void>((resolve) => {
     const done = () => resolve();
     res.once('finish', done);

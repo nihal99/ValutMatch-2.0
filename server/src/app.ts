@@ -99,3 +99,5 @@ export function createApp(): express.Express {
 
   return app;
 }
+
+export const app = createApp();
