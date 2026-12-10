@@ -11,6 +11,15 @@ import type {
   UserRecord,
 } from '../../../shared/schema';
 import type { EnvironmentId } from '../../../shared/venues';
+import {
+  SEED_CLAIM_ATTEMPTS,
+  SEED_DELIVERY_LEDGER,
+  SEED_FOUND_ITEMS,
+  SEED_LOST_REPORTS,
+  SEED_MASKED_MESSAGES,
+  SEED_MATCHES,
+  SEED_USERS,
+} from './seedData';
 
 export interface TelemetrySummary {
   environmentId: EnvironmentId | 'all';
@@ -317,8 +326,8 @@ export class PostgresVaultRepository implements VaultRepository {
 }
 
 /**
- * Deterministic in-memory repository used for unit/integration tests and as a
- * resilient runtime fallback when a PostgreSQL instance is not running locally.
+ * Deterministic in-memory repository synchronously pre-populated from `seedData.ts`
+ * so cold starts are never empty even before async lifecycle hooks finish.
  */
 export class MemoryVaultRepository implements VaultRepository {
   private readonly usersMap = new Map<string, UserRecord>();
@@ -328,6 +337,26 @@ export class MemoryVaultRepository implements VaultRepository {
   private readonly claimsMap = new Map<string, ClaimAttemptRecord>();
   private readonly messagesMap = new Map<string, MaskedMessageRecord>();
   private readonly ledgerMap = new Map<string, DeliveryLedgerRecord>();
+
+  constructor() {
+    const memoryStore = {
+      users: structuredClone(SEED_USERS),
+      foundItems: structuredClone(SEED_FOUND_ITEMS),
+      lostReports: structuredClone(SEED_LOST_REPORTS),
+      matches: structuredClone(SEED_MATCHES),
+      claims: structuredClone(SEED_CLAIM_ATTEMPTS),
+      messages: structuredClone(SEED_MASKED_MESSAGES),
+      ledger: structuredClone(SEED_DELIVERY_LEDGER),
+    };
+
+    for (const user of memoryStore.users) this.usersMap.set(user.id, user);
+    for (const item of memoryStore.foundItems) this.foundItemsMap.set(item.id, item);
+    for (const report of memoryStore.lostReports) this.lostReportsMap.set(report.id, report);
+    for (const match of memoryStore.matches) this.matchesMap.set(match.id, match);
+    for (const claim of memoryStore.claims) this.claimsMap.set(claim.id, claim);
+    for (const msg of memoryStore.messages) this.messagesMap.set(msg.id, msg);
+    for (const entry of memoryStore.ledger) this.ledgerMap.set(entry.id, entry);
+  }
 
   async findUserByEmail(email: string): Promise<UserRecord | undefined> {
     const target = email.toLowerCase();
@@ -555,4 +584,48 @@ export async function computeTelemetrySummary(
       karma: currentUser?.karma ?? 0,
     },
   };
+}
+
+let seedPromise: Promise<void> | null = null;
+
+/**
+ * Idempotently inserts seed records into PostgreSQL using Drizzle `onConflictDoNothing()`.
+ */
+export async function seedPostgresIfEmpty(
+  db: NodePgDatabase<typeof schema>,
+): Promise<void> {
+  await Promise.all([
+    db.insert(schema.users).values(structuredClone(SEED_USERS)).onConflictDoNothing(),
+    db.insert(schema.foundItems).values(structuredClone(SEED_FOUND_ITEMS)).onConflictDoNothing(),
+    db.insert(schema.lostReports).values(structuredClone(SEED_LOST_REPORTS)).onConflictDoNothing(),
+    db.insert(schema.matchRecords).values(structuredClone(SEED_MATCHES)).onConflictDoNothing(),
+    db.insert(schema.claimAttempts).values(structuredClone(SEED_CLAIM_ATTEMPTS)).onConflictDoNothing(),
+    db.insert(schema.maskedMessages).values(structuredClone(SEED_MASKED_MESSAGES)).onConflictDoNothing(),
+    db.insert(schema.deliveryLedger).values(structuredClone(SEED_DELIVERY_LEDGER)).onConflictDoNothing(),
+  ]);
+}
+
+/**
+ * Single-flight, idempotent database seeding guard so seeding executes at most once
+ * per warm serverless instance, resetting only if a transient error occurs.
+ */
+export function ensureSeeded(pgDb?: NodePgDatabase<typeof schema>): Promise<void> {
+  if (!seedPromise) {
+    seedPromise = (async () => {
+      if (pgDb) {
+        await seedPostgresIfEmpty(pgDb);
+      }
+    })().catch((err) => {
+      seedPromise = null;
+      throw err;
+    });
+  }
+  return seedPromise;
+}
+
+/**
+ * Resets the cached single-flight seed guard for isolated automated tests.
+ */
+export function resetSeedGuardForTests(): void {
+  seedPromise = null;
 }

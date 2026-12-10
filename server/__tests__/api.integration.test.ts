@@ -4,6 +4,11 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import vercelHandler from '../../api/index';
 import { createApp } from '../src/app';
 import { initDatabase } from '../src/db';
+import {
+  MemoryVaultRepository,
+  ensureSeeded,
+  resetSeedGuardForTests,
+} from '../src/db/repository';
 
 describe('VaultMatch AI API Integration Tests', () => {
   const app = createApp();
@@ -216,5 +221,23 @@ describe('VaultMatch AI API Integration Tests', () => {
     expect(itemsRes.body.items.length).toBeGreaterThan(0);
     expect(itemsRes.body.items[0].hiddenDetails).toBeUndefined();
     expect(itemsRes.body.items[0].recoveryPin).toBeUndefined();
+  });
+
+  it('Synchronously pre-populates MemoryVaultRepository on cold start and caches ensureSeeded() single-flight promise', async () => {
+    const coldRepo = new MemoryVaultRepository();
+    const [items, reports, student] = await Promise.all([
+      coldRepo.listFoundItems(),
+      coldRepo.listLostReports(),
+      coldRepo.findUserById('user-student-1'),
+    ]);
+    expect(items.length).toBe(8);
+    expect(reports.length).toBe(4);
+    expect(student?.email).toBe('alex.rivera@university.edu');
+
+    resetSeedGuardForTests();
+    const p1 = ensureSeeded();
+    const p2 = ensureSeeded();
+    expect(p1).toBe(p2);
+    await p1;
   });
 });
