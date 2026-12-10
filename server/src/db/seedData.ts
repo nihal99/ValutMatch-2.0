@@ -7,10 +7,10 @@ import type {
   MaskedMessageRecord,
   MatchRecord,
   UserRecord,
-} from '../../../shared/schema';
-import { buildVaultPlaceholderSvg } from '../../../shared/security';
-import { getVenueZone } from '../../../shared/venues';
-import type { VaultRepository } from './repository';
+} from '../../../shared/schema.js';
+import { buildVaultPlaceholderSvg } from '../../../shared/security.js';
+import { getVenueZone } from '../../../shared/venues.js';
+import type { VaultRepository } from './repository.js';
 
 const BASE_TIME_MS = Date.now();
 const hoursAgo = (h: number): Date => new Date(BASE_TIME_MS - h * 3_600_000);

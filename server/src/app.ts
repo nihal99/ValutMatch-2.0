@@ -4,12 +4,12 @@ import cookieParser from 'cookie-parser';
 import express, { type NextFunction, type Request, type Response } from 'express';
 import helmet from 'helmet';
 import multer from 'multer';
-import { attachAuthUser } from './middleware/auth';
-import { adminRouter } from './routes/adminRoutes';
-import { authRouter } from './routes/authRoutes';
-import { itemRouter } from './routes/itemRoutes';
-import { lostRouter } from './routes/lostRoutes';
-import { telemetryRouter } from './routes/telemetryRoutes';
+import { attachAuthUser } from './middleware/auth.js';
+import { adminRouter } from './routes/adminRoutes.js';
+import { authRouter } from './routes/authRoutes.js';
+import { itemRouter } from './routes/itemRoutes.js';
+import { lostRouter } from './routes/lostRoutes.js';
+import { telemetryRouter } from './routes/telemetryRoutes.js';
 
 /**
  * Builds and configures the Express application without binding a network port,

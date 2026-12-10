@@ -1,6 +1,6 @@
-import { APP_CONFIG } from './config';
-import { createApp } from './app';
-import { initDatabase } from './db';
+import { APP_CONFIG } from './config.js';
+import { createApp } from './app.js';
+import { initDatabase } from './db/index.js';
 
 async function bootstrap(): Promise<void> {
   const { mode } = await initDatabase();

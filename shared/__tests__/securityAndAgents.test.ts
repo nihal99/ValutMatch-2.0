@@ -5,8 +5,8 @@ import {
   gradeOwnershipAnswers,
   scoreSpatioTemporalMatch,
   simulateFoundItemIntake,
-} from '../agents';
-import type { FoundItemRecord, LostReportRecord } from '../schema';
+} from '../agents.js';
+import type { FoundItemRecord, LostReportRecord } from '../schema.js';
 import {
   MAX_CLAIM_ATTEMPTS,
   MAX_UPLOAD_BYTES,
@@ -16,8 +16,8 @@ import {
   toPublicVaultDTO,
   validateHandoverPin,
   validateUploadFile,
-} from '../security';
-import { ENVIRONMENT_LIST, VENUE_ENVIRONMENTS, buildGoogleMapsUrl } from '../venues';
+} from '../security.js';
+import { ENVIRONMENT_LIST, VENUE_ENVIRONMENTS, buildGoogleMapsUrl } from '../venues.js';
 
 const baseFoundItem: FoundItemRecord = {
   id: 'test-item-1',

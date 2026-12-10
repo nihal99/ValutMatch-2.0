@@ -1,9 +1,9 @@
 import { Router } from 'express';
-import type { EnvironmentId } from '../../../shared/venues';
-import { APP_CONFIG } from '../config';
-import { getDbMode, getRepo } from '../db';
-import { computeTelemetrySummary } from '../db/repository';
-import type { AuthenticatedRequest } from '../middleware/auth';
+import type { EnvironmentId } from '../../../shared/venues.js';
+import { APP_CONFIG } from '../config.js';
+import { getDbMode, getRepo } from '../db/index.js';
+import { computeTelemetrySummary } from '../db/repository.js';
+import type { AuthenticatedRequest } from '../middleware/auth.js';
 
 export const telemetryRouter = Router();
 

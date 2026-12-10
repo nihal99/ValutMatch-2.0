@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import { ITEM_CATEGORIES } from './schema';
-import { sanitizeUserInput } from './security';
+import { ITEM_CATEGORIES } from './schema.js';
+import { sanitizeUserInput } from './security.js';
 
 const sanitizedString = (min: number, max: number) =>
   z

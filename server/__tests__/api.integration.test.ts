@@ -1,14 +1,14 @@
 import http from 'node:http';
 import request from 'supertest';
 import { beforeEach, describe, expect, it } from 'vitest';
-import vercelHandler from '../../api/index';
-import { createApp } from '../src/app';
-import { initDatabase } from '../src/db';
+import vercelHandler from '../../api/index.js';
+import { createApp } from '../src/app.js';
+import { initDatabase } from '../src/db/index.js';
 import {
   MemoryVaultRepository,
   ensureSeeded,
   resetSeedGuardForTests,
-} from '../src/db/repository';
+} from '../src/db/repository.js';
 
 describe('VaultMatch AI API Integration Tests', () => {
   const app = createApp();

@@ -1,13 +1,11 @@
 {
   "extends": "../tsconfig.base.json",
   "compilerOptions": {
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
     "outDir": "../dist/server",
     "rootDir": "..",
-    "baseUrl": "..",
-    "paths": {
-      "@shared/*": ["shared/*"],
-      "@server/*": ["server/src/*"]
-    }
+    "baseUrl": ".."
   },
   "include": ["./src/**/*.ts", "../shared/**/*.ts", "../api/**/*.ts"]
 }

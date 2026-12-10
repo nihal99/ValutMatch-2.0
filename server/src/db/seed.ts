@@ -1,5 +1,5 @@
-import { closeDatabase, initDatabase } from './index';
-import { seedDatabase } from './seedData';
+import { closeDatabase, initDatabase } from './index.js';
+import { seedDatabase } from './seedData.js';
 
 async function runSeed(): Promise<void> {
   const { repo, mode } = await initDatabase();

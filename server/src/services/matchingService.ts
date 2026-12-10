@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
-import { scoreSpatioTemporalMatch } from '../../../shared/agents';
-import type { FoundItemRecord, LostReportRecord, MatchRecord } from '../../../shared/schema';
-import type { VaultRepository } from '../db/repository';
+import { scoreSpatioTemporalMatch } from '../../../shared/agents.js';
+import type { FoundItemRecord, LostReportRecord, MatchRecord } from '../../../shared/schema.js';
+import type { VaultRepository } from '../db/repository.js';
 
 export const MATCH_NOTIFICATION_THRESHOLD = 65;
 

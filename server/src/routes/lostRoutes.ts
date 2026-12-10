@@ -1,13 +1,13 @@
 import crypto from 'node:crypto';
 import { Router } from 'express';
-import { extractLostReportClues } from '../../../shared/agents';
-import type { ItemCategory } from '../../../shared/schema';
-import { toPublicVaultDTO } from '../../../shared/security';
-import { lostReportCreateSchema } from '../../../shared/validation';
-import { getVenueZone, type EnvironmentId } from '../../../shared/venues';
-import { getRepo } from '../db';
-import { requireAuth, type AuthenticatedRequest } from '../middleware/auth';
-import { matchNewLostReportAgainstFoundItems } from '../services/matchingService';
+import { extractLostReportClues } from '../../../shared/agents.js';
+import type { ItemCategory } from '../../../shared/schema.js';
+import { toPublicVaultDTO } from '../../../shared/security.js';
+import { lostReportCreateSchema } from '../../../shared/validation.js';
+import { getVenueZone, type EnvironmentId } from '../../../shared/venues.js';
+import { getRepo } from '../db/index.js';
+import { requireAuth, type AuthenticatedRequest } from '../middleware/auth.js';
+import { matchNewLostReportAgainstFoundItems } from '../services/matchingService.js';
 
 export const lostRouter = Router();
 

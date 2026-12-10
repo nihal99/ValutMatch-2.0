@@ -1,14 +1,14 @@
 import { drizzle } from 'drizzle-orm/node-postgres';
 import { Pool } from 'pg';
-import * as schema from '../../../shared/schema';
-import { APP_CONFIG } from '../config';
+import * as schema from '../../../shared/schema.js';
+import { APP_CONFIG } from '../config.js';
 import {
   MemoryVaultRepository,
   PostgresVaultRepository,
   ensureSeeded,
   resetSeedGuardForTests,
   type VaultRepository,
-} from './repository';
+} from './repository.js';
 
 let activeRepo: VaultRepository | null = null;
 let activeDbMode: 'postgres' | 'memory' = 'memory';

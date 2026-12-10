@@ -1,7 +1,7 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { app } from '../server/src/app';
-import { initDatabase } from '../server/src/db';
-import { ensureSeeded } from '../server/src/db/repository';
+import { app } from '../server/src/app.js';
+import { initDatabase } from '../server/src/db/index.js';
+import { ensureSeeded } from '../server/src/db/repository.js';
 
 /**
  * Vercel Serverless Function entrypoint handling all `/api/*` requests.

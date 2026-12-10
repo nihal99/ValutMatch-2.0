@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import { Router } from 'express';
 import multer from 'multer';
-import { buildRecoveryCoordinationPlan } from '../../../shared/agents';
+import { buildRecoveryCoordinationPlan } from '../../../shared/agents.js';
 import {
   ALLOWED_IMAGE_MIME_TYPES,
   MAX_CLAIM_ATTEMPTS,
@@ -11,26 +11,26 @@ import {
   toPublicVaultDTO,
   validateHandoverPin,
   validateUploadFile,
-} from '../../../shared/security';
+} from '../../../shared/security.js';
 import {
   claimVerifySchema,
   foundItemCreateSchema,
   handoverConfirmSchema,
   maskedMessageSchema,
-} from '../../../shared/validation';
-import { getVenueZone, type EnvironmentId } from '../../../shared/venues';
-import { getRepo } from '../db';
+} from '../../../shared/validation.js';
+import { getVenueZone, type EnvironmentId } from '../../../shared/venues.js';
+import { getRepo } from '../db/index.js';
 import {
   requireAuth,
   verificationRateLimiter,
   type AuthenticatedRequest,
-} from '../middleware/auth';
+} from '../middleware/auth.js';
 import {
   analyzeFoundItemWithAI,
   generateSecurityQuestionsWithAI,
   gradeAnswersWithAI,
-} from '../services/geminiService';
-import { matchNewFoundItemAgainstLostReports } from '../services/matchingService';
+} from '../services/geminiService.js';
+import { matchNewFoundItemAgainstLostReports } from '../services/matchingService.js';
 
 const upload = multer({
   storage: multer.memoryStorage(),

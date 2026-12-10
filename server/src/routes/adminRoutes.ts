@@ -1,17 +1,17 @@
 import crypto from 'node:crypto';
 import { Router } from 'express';
-import type { ItemCategory } from '../../../shared/schema';
-import { buildVaultPlaceholderSvg, toPublicVaultDTO } from '../../../shared/security';
-import { adminReviewSchema, botWebhookSchema } from '../../../shared/validation';
-import { getVenueZone } from '../../../shared/venues';
-import { getRepo } from '../db';
+import type { ItemCategory } from '../../../shared/schema.js';
+import { buildVaultPlaceholderSvg, toPublicVaultDTO } from '../../../shared/security.js';
+import { adminReviewSchema, botWebhookSchema } from '../../../shared/validation.js';
+import { getVenueZone } from '../../../shared/venues.js';
+import { getRepo } from '../db/index.js';
 import {
   requireAdmin,
   verificationRateLimiter,
   type AuthenticatedRequest,
-} from '../middleware/auth';
-import { analyzeFoundItemWithAI } from '../services/geminiService';
-import { matchNewFoundItemAgainstLostReports } from '../services/matchingService';
+} from '../middleware/auth.js';
+import { analyzeFoundItemWithAI } from '../services/geminiService.js';
+import { matchNewFoundItemAgainstLostReports } from '../services/matchingService.js';
 
 export const adminRouter = Router();
 

@@ -5,16 +5,16 @@ import {
   simulateFoundItemIntake,
   type IntakeAnalysisResult,
   type VerificationGradeResult,
-} from '../../../shared/agents';
+} from '../../../shared/agents.js';
 import {
   ITEM_CATEGORIES,
   type ClaimVerdict,
   type HiddenItemDetails,
   type ItemCategory,
   type SensitivityLevel,
-} from '../../../shared/schema';
-import { redactPII, sanitizeUserInput } from '../../../shared/security';
-import { APP_CONFIG } from '../config';
+} from '../../../shared/schema.js';
+import { redactPII, sanitizeUserInput } from '../../../shared/security.js';
+import { APP_CONFIG } from '../config.js';
 
 const MODEL_NAME = 'gemini-2.5-flash';
 

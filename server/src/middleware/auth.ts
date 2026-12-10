@@ -1,8 +1,8 @@
 import type { NextFunction, Request, Response } from 'express';
 import rateLimit from 'express-rate-limit';
 import jwt from 'jsonwebtoken';
-import type { UserRole } from '../../../shared/schema';
-import { APP_CONFIG } from '../config';
+import type { UserRole } from '../../../shared/schema.js';
+import { APP_CONFIG } from '../config.js';
 
 export interface AuthTokenPayload {
   id: string;

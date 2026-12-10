@@ -6,15 +6,15 @@ import {
   loginSchema,
   registerSchema,
   supabaseSessionSchema,
-} from '../../../shared/validation';
-import { getRepo } from '../db';
+} from '../../../shared/validation.js';
+import { getRepo } from '../db/index.js';
 import {
   AUTH_COOKIE_NAME,
   authRateLimiter,
   setAuthCookie,
   signAuthToken,
   type AuthenticatedRequest,
-} from '../middleware/auth';
+} from '../middleware/auth.js';
 
 export const authRouter = Router();
 

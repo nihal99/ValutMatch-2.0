@@ -1,5 +1,5 @@
-import type { FoundItemRecord, ItemCategory, SensitivityLevel, FoundItemStatus, IntakeChannel } from './schema';
-import type { EnvironmentId } from './venues';
+import type { FoundItemRecord, ItemCategory, SensitivityLevel, FoundItemStatus, IntakeChannel } from './schema.js';
+import type { EnvironmentId } from './venues.js';
 
 export const ALLOWED_IMAGE_MIME_TYPES = ['image/jpeg', 'image/png', 'image/webp'] as const;
 export const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;

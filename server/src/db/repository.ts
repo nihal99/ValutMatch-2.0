@@ -1,6 +1,6 @@
 import { and, desc, eq } from 'drizzle-orm';
 import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
-import * as schema from '../../../shared/schema';
+import * as schema from '../../../shared/schema.js';
 import type {
   ClaimAttemptRecord,
   DeliveryLedgerRecord,
@@ -9,8 +9,8 @@ import type {
   MaskedMessageRecord,
   MatchRecord,
   UserRecord,
-} from '../../../shared/schema';
-import type { EnvironmentId } from '../../../shared/venues';
+} from '../../../shared/schema.js';
+import type { EnvironmentId } from '../../../shared/venues.js';
 import {
   SEED_CLAIM_ATTEMPTS,
   SEED_DELIVERY_LEDGER,
@@ -19,7 +19,7 @@ import {
   SEED_MASKED_MESSAGES,
   SEED_MATCHES,
   SEED_USERS,
-} from './seedData';
+} from './seedData.js';
 
 export interface TelemetrySummary {
   environmentId: EnvironmentId | 'all';

@@ -6,9 +6,9 @@ import type {
   LostReferenceClues,
   LostReportRecord,
   SensitivityLevel,
-} from './schema';
-import { redactPII, sanitizeUserInput } from './security';
-import { calculateGeoDistanceMeters, getVenueZone, type EnvironmentId } from './venues';
+} from './schema.js';
+import { redactPII, sanitizeUserInput } from './security.js';
+import { calculateGeoDistanceMeters, getVenueZone, type EnvironmentId } from './venues.js';
 
 export interface IntakeAnalysisResult {
   category: ItemCategory;

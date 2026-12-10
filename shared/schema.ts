@@ -7,7 +7,7 @@ import {
   timestamp,
   jsonb,
 } from 'drizzle-orm/pg-core';
-import type { EnvironmentId } from './venues';
+import type { EnvironmentId } from './venues.js';
 
 export type ItemCategory =
   | 'Electronics'
