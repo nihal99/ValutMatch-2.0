@@ -1,5 +1,7 @@
+import http from 'node:http';
 import request from 'supertest';
 import { beforeEach, describe, expect, it } from 'vitest';
+import vercelHandler from '../../api/index';
 import { createApp } from '../src/app';
 import { initDatabase } from '../src/db';
 
@@ -194,5 +196,25 @@ describe('VaultMatch AI API Integration Tests', () => {
       .expect(200);
     expect(reviewRes.body.claim.verdict).toBe('APPROVED');
     expect(reviewRes.body.claim.reviewedByAdmin).toBe(true);
+  });
+
+  it('Vercel serverless handler (api/index.ts) serves /api/health and /api/items with X-Forwarded-For trust proxy enabled', async () => {
+    const server = http.createServer((req, res) => {
+      void vercelHandler(req, res);
+    });
+
+    const healthRes = await request(server)
+      .get('/api/health')
+      .set('X-Forwarded-For', '203.0.113.10')
+      .expect(200);
+    expect(healthRes.body.status).toBe('ok');
+
+    const itemsRes = await request(server)
+      .get('/api/items')
+      .set('X-Forwarded-For', '203.0.113.10')
+      .expect(200);
+    expect(itemsRes.body.items.length).toBeGreaterThan(0);
+    expect(itemsRes.body.items[0].hiddenDetails).toBeUndefined();
+    expect(itemsRes.body.items[0].recoveryPin).toBeUndefined();
   });
 });

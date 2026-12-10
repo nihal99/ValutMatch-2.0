@@ -17,6 +17,7 @@ import { telemetryRouter } from './routes/telemetryRoutes';
  */
 export function createApp(): express.Express {
   const app = express();
+  app.set('trust proxy', 1);
 
   app.use(
     helmet({
@@ -63,10 +64,14 @@ export function createApp(): express.Express {
     res.status(404).json({ error: 'API endpoint not found.' });
   });
 
-  // Serve built Vite static bundle in production when dist/client exists
+  // Serve built Vite static bundle in standalone Node production (Vercel CDN serves dist/client directly)
   const clientDistDir = path.resolve(process.cwd(), 'dist/client');
   const clientIndexFile = path.join(clientDistDir, 'index.html');
-  if (process.env.NODE_ENV !== 'test' && fs.existsSync(clientIndexFile)) {
+  if (
+    process.env.NODE_ENV !== 'test' &&
+    !process.env.VERCEL &&
+    fs.existsSync(clientIndexFile)
+  ) {
     app.use(express.static(clientDistDir));
     app.get('*', (_req, res) => {
       res.sendFile(clientIndexFile);
